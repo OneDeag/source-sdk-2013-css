@@ -21,7 +21,7 @@
 #endif
 
 #ifdef CSTRIKE_DLL
-//#include "cstrike/cs_nav_mesh.h"
+#include "cstrike/cs_nav_mesh.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -38,7 +38,8 @@ CNavMesh *NavMeshFactory( void )
 #endif
 
 #ifdef CSTRIKE_DLL
-//	return new CSNavMesh;
+	// The CS bots keep CCSNavArea pointers (see cs_bot.h), so the mesh must create CCSNavArea objects.
+	return new CSNavMesh;
 #endif
 
 	return new CNavMesh;
