@@ -58,6 +58,8 @@ class CHudChat;
 
 ConVar default_fov( "default_fov", "90", FCVAR_CHEAT );
 
+ConVar fov_desired( "fov_desired", "90", FCVAR_ARCHIVE | FCVAR_USERINFO, "Sets the base field-of-view.", true, 50.0, true, 150.0 );
+
 IClientMode *g_pClientMode = NULL;
 
 // This is a temporary entity used to render the player's model while drawing the class selection menu.
@@ -780,7 +782,7 @@ bool ClientModeCSNormal::ShouldDrawViewModel( void )
 {
 	C_CSPlayer *pPlayer = C_CSPlayer::GetLocalCSPlayer();
 	
-	if( pPlayer && pPlayer->GetFOV() != CSGameRules()->DefaultFOV() )
+	if( pPlayer && pPlayer->GetFOV() != pPlayer->GetDefaultFOV() )
 	{
 		CWeaponCSBase *pWpn = pPlayer->GetActiveCSWeapon();
 

@@ -4384,6 +4384,17 @@ void CCSGameRules::ClientSettingsChanged( CBasePlayer *pPlayer )
 			pCSPlayer->m_bShowHints = false;
 		}
 	}
+
+	const char *pszFov = engine->GetClientConVarValue( pPlayer->entindex(), "fov_desired" );
+	if ( pszFov && pszFov[0] )
+	{
+		int iFov = atoi( pszFov );
+		if ( iFov > 0 )
+		{
+			iFov = clamp( iFov, 50, 150 );
+			pPlayer->SetDefaultFOV( iFov );
+		}
+	}
 }
 
 bool CCSGameRules::FAllowNPCs( void )
