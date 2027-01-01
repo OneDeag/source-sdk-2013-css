@@ -672,9 +672,11 @@ void CBaseEntity::DecalTrace( trace_t *pTrace, char const *decalName )
 void CBaseEntity::ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName )
 {
 	VPROF( "CBaseEntity::ImpactTrace" );
-	Assert( pTrace->m_pEnt );
 
+	// Explosion effects can pass traces that did not hit anything.
 	CBaseEntity *pEntity = pTrace->m_pEnt;
+	if ( !pEntity )
+		return;
  
 	// Build the impact data
 	CEffectData data;

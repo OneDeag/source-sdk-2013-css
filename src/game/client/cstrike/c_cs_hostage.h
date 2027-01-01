@@ -60,7 +60,7 @@ public:
 	virtual C_BaseAnimating * BecomeRagdollOnClient();
 	virtual bool ShouldDraw( void );
 
-	void ImpactTrace( trace_t *pTrace, int iDamageType, char *pCustomImpactName );
+	void ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName ) OVERRIDE;
 private:
 	int  m_OldLifestate;
 	int  m_iMaxHealth;

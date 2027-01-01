@@ -13,7 +13,7 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories		"$BASE;.\cstrike\vgui,.\cstrike\buy_presets,.\cstrike,$SRCDIR\game\shared\cstrike,$SRCDIR\game\gameui2"
+		$AdditionalIncludeDirectories		"$BASE;.\cstrike\VGUI,.\cstrike\buy_presets,.\cstrike,$SRCDIR\game\shared\cstrike,$SRCDIR\game\gameui2"
 		$AdditionalIncludeDirectories		"$BASE;.\community,$SRCDIR\game\shared\community"
 		$PreprocessorDefinitions			"$BASE;CSTRIKE_DLL;GAMEUI2;COMMUNITY_CLIENT_DLL;GLOWS_ENABLE;NEXT_BOT"
 		$AdditionalIncludeDirectories		"$BASE;$SRCDIR\thirdparty\fmod\inc"	[$WINDOWS]
@@ -40,6 +40,12 @@ $Project "Client"
 		$File	"hud_voicestatus.cpp"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.cpp"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.h"
+
+		// No FMOD here yet: a receive-only class so clients can still join.
+		$Folder	"FMOD stub" [!$WINDOWS]
+		{
+			$File	"fmod\c_sound_fmod_stub.cpp"
+		}
 
 		$Folder	"FMOD" [$WINDOWS]
 		{
@@ -177,15 +183,15 @@ $Project "Client"
 				$File	"cstrike\VGUI\backgroundpanel.cpp"
 				$File	"cstrike\VGUI\backgroundpanel.h"
 				$File	"cstrike\VGUI\buymouseoverpanelbutton.h"
-				$File	"cstrike\Vgui\buypreset_imageinfo.cpp"
-				$File	"cstrike\Vgui\buypreset_listbox.cpp"
-				$File	"cstrike\Vgui\buypreset_listbox.h"
-				$File	"cstrike\Vgui\buypreset_panel.cpp"
-				$File	"cstrike\Vgui\buypreset_weaponsetlabel.h"
-				$File	"cstrike\Vgui\career_box.cpp"
-				$File	"cstrike\Vgui\career_box.h"
-				$File	"cstrike\Vgui\career_button.cpp"
-				$File	"cstrike\Vgui\career_button.h"
+				$File	"cstrike\VGUI\buypreset_imageinfo.cpp"
+				$File	"cstrike\VGUI\buypreset_listbox.cpp"
+				$File	"cstrike\VGUI\buypreset_listbox.h"
+				$File	"cstrike\VGUI\buypreset_panel.cpp"
+				$File	"cstrike\VGUI\buypreset_weaponsetlabel.h"
+				$File	"cstrike\VGUI\career_box.cpp"
+				$File	"cstrike\VGUI\career_box.h"
+				$File	"cstrike\VGUI\career_button.cpp"
+				$File	"cstrike\VGUI\career_button.h"
 				$File	"cstrike\VGUI\counterstrikeviewport.cpp"
 				$File	"cstrike\VGUI\counterstrikeviewport.h"
 				$File	"cstrike\VGUI\cstrikebuyequipmenu.cpp"

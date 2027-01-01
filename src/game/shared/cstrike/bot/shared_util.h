@@ -71,17 +71,13 @@ char * BufPrintf(char *buf, int& len, const char *fmt, ...);
 /**
  *  wide char version of BufPrintf
  */
-#ifdef _WIN32
 wchar_t * BufWPrintf(wchar_t *buf, int& len, const wchar_t *fmt, ...);
-#endif
 
 //--------------------------------------------------------------------------------------------------------------
 /**
  *  convenience function that prints an int into a static wchar_t*
  */
-#ifdef _WIN32
 const wchar_t * NumAsWString( int val );
-#endif
 
 //--------------------------------------------------------------------------------------------------------------
 /**

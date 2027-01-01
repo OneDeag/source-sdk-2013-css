@@ -52,7 +52,6 @@ char * BufPrintf(char *buf, int& len, const char *fmt, ...)
 	return buf + strlen(buf);
 }
 
-#ifdef _WIN32
 //--------------------------------------------------------------------------------------------------------------
 wchar_t * BufWPrintf(wchar_t *buf, int& len, const wchar_t *fmt, ...)
 {
@@ -62,16 +61,14 @@ wchar_t * BufWPrintf(wchar_t *buf, int& len, const wchar_t *fmt, ...)
 	va_list argptr;
 
 	va_start(argptr, fmt);
-	_vsnwprintf(buf, len, fmt, argptr);
+	V_vsnwprintf(buf, len, fmt, argptr);
 	va_end(argptr);
 
 	len -= wcslen(buf);
 	return buf + wcslen(buf);
 }
-#endif
 
 //--------------------------------------------------------------------------------------------------------------
-#ifdef _WIN32
 const wchar_t * NumAsWString( int val )
 {
 	const int BufLen = 16;
@@ -80,7 +77,6 @@ const wchar_t * NumAsWString( int val )
 	BufWPrintf( buf, len, L"%d", val );
 	return buf;
 }
-#endif
 
 //--------------------------------------------------------------------------------------------------------------
 const char * NumAsString( int val )

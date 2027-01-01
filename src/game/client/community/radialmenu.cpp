@@ -14,17 +14,17 @@
 #include "tier0/dbg.h"
 #include "cdll_int.h"
 #include "menu.h" // for chudmenu defs
-#include "keyvalues.h"
+#include "KeyValues.h"
 #include <filesystem.h>
 #include "c_team.h"
-#include "vgui/isurface.h"
+#include "vgui/ISurface.h"
 #include "iclientmode.h"
 #include "gamerules.h"
 #include "input.h"
 #include "c_baseplayer.h"
 #include "polygonbutton.h"
 #include "radialmenu.h"
-#include "vgui/cursor.h"
+#include "vgui/Cursor.h"
 #include "fmtstr.h"
 #include "vgui_int.h"
 
@@ -102,7 +102,7 @@ public:
 	}
 
 	//----------------------------------------------------------------------------------------------------
-	void CRadialButton::UpdateHotspots( KeyValues *data )
+	void UpdateHotspots( KeyValues *data )
 	{
 		BaseClass::UpdateHotspots( data );
 
@@ -138,7 +138,7 @@ public:
 	}
 
 	//----------------------------------------------------------------------------------------------------
-	void CRadialButton::PerformLayout( void )
+	void PerformLayout( void )
 	{
 		int wide, tall;
 		GetSize( wide, tall );

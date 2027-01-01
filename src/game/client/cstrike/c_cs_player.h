@@ -122,7 +122,7 @@ public:
 	virtual C_BaseAnimating * BecomeRagdollOnClient();
 	virtual IRagdoll* GetRepresentativeRagdoll() const;
 
-	void ImpactTrace( trace_t *pTrace, int iDamageType, char *pCustomImpactName );
+	void ImpactTrace( trace_t *pTrace, int iDamageType, const char *pCustomImpactName ) OVERRIDE;
 
 	// Have this player play the sounds from his view model's reload animation.
 	void PlayReloadEffect();

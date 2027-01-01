@@ -41,7 +41,7 @@ class CUtlVectorInitialized : public CUtlVector< T >
 public:
 	CUtlVectorInitialized( T* pMemory, int numElements ) : CUtlVector< T >( pMemory, numElements )
 	{
-		SetSize( numElements );
+		this->SetSize( numElements );
 	}
 };
 

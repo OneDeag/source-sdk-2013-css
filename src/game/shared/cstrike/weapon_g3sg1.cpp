@@ -36,7 +36,7 @@ public:
 	virtual bool Reload();
 	virtual bool Deploy();
 
-	virtual float GetMaxSpeed();
+	virtual float GetMaxSpeed() const OVERRIDE;
 
 	virtual CSWeaponID GetWeaponID( void ) const		{ return WEAPON_G3SG1; }
 
@@ -180,7 +180,7 @@ bool CWeaponG3SG1::Deploy()
 	return ret;
 }
 
-float CWeaponG3SG1::GetMaxSpeed()
+float CWeaponG3SG1::GetMaxSpeed() const
 {
 	CCSPlayer *pPlayer = GetPlayerOwner();
 	if ( pPlayer && pPlayer->GetFOV() == pPlayer->GetDefaultFOV() )
