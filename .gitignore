@@ -502,3 +502,11 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# FMOD runtime and import library (the bin/ and x64/ rules above would ignore them)
+!game/mod_cstrike/bin/
+game/mod_cstrike/bin/*
+!game/mod_cstrike/bin/x64/
+game/mod_cstrike/bin/x64/*
+!game/mod_cstrike/bin/x64/fmod.dll
+!src/thirdparty/fmod/lib/x64/

@@ -62,6 +62,8 @@ void C_AmbientFMOD::UpdateOnRemove( void )
 		m_pSound->release();
 		m_pSound = nullptr;
 	}
+
+	BaseClass::UpdateOnRemove();
 }
 
 void C_AmbientFMOD::OnDataChanged( DataUpdateType_t updateType )
@@ -102,13 +104,13 @@ void C_AmbientFMOD::OnDataChanged( DataUpdateType_t updateType )
 			ToggleSound();
 	}
 
-	if ( m_iszSound != NULL_STRING && !m_bInit && m_hSoundSource )
+	if ( m_iszSound[0] != '\0' && !m_bInit && m_hSoundSource )
 		m_bInit = SetSound();
 }
 
 void C_AmbientFMOD::ClientThink( void )
 {
-	if ( m_bInit && m_pChannel != nullptr )
+	if ( m_bInit && m_pChannel != nullptr && !m_bGlobal && m_hSoundSource )
 	{
 		// The sound source handle will be this entity if there is none, so we can explicitly use a sound source
 		Vector entPos = m_hSoundSource->GetAbsOrigin();
@@ -120,6 +122,9 @@ void C_AmbientFMOD::ClientThink( void )
 
 void C_AmbientFMOD::ToggleSound()
 {
+	if ( !GetFMODManager()->IsAvailable() || m_pSound == nullptr )
+		return;
+
 	bool bIsPlaying = false;
 
 	if ( m_pChannel != nullptr )
@@ -137,7 +142,7 @@ void C_AmbientFMOD::ToggleSound()
 				SetPitch();
 				SetVolume();
 
-				if ( !m_bGlobal )
+				if ( !m_bGlobal && m_hSoundSource )
 				{
 					CFMODManager::CheckError( m_pChannel->set3DMinMaxDistance( 1, m_flMaxDistance ) );
 
@@ -145,8 +150,9 @@ void C_AmbientFMOD::ToggleSound()
 					FMOD_VECTOR sourcePos = { entPos.x, entPos.z, entPos.y };
 
 					m_pChannel->set3DAttributes( &sourcePos, nullptr );
-					m_pChannel->setPaused( false );
 				}
+
+				m_pChannel->setPaused( false );
 			}
 		}
 	}
@@ -180,7 +186,7 @@ void C_AmbientFMOD::SetPitch()
 
 bool C_AmbientFMOD::SetSound()
 {
-	if ( m_iszSound == NULL_STRING )
+	if ( m_iszSound[0] == '\0' || !GetFMODManager()->IsAvailable() )
 		return false;
 
 	DevMsg( "Setting sound: %s\n", m_iszSound );
@@ -220,6 +226,12 @@ bool C_AmbientFMOD::SetSound()
 			CFMODManager::CheckError( GetFMODManager()->GetSystem()->createSound( szSound, FMOD_DEFAULT, 0, &m_pSound ) );
 	}
 
+	if ( m_pSound == nullptr )
+	{
+		Warning( "[FMOD] Unable to load %s\n", szSound );
+		return true;
+	}
+
 	eChannelGroupType channelgroupType = m_bMusic ? CHANNELGROUP_MUSIC : CHANNELGROUP_STANDARD;
 
 	// Play sound right away if true
@@ -231,7 +243,7 @@ bool C_AmbientFMOD::SetSound()
 		SetPitch();
 		SetVolume();
 
-		if ( !m_bGlobal )
+		if ( !m_bGlobal && m_hSoundSource )
 		{
 			CFMODManager::CheckError( m_pChannel->set3DMinMaxDistance( 1, m_flMaxDistance ) );
 

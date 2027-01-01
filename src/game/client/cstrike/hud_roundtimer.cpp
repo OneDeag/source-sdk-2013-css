@@ -228,7 +228,9 @@ void CHudRoundTimer::PaintTime(HFont font, int xpos, int ypos, int mins, int sec
 {
 	surface()->DrawSetTextFont(font);
 	wchar_t unicode[6];
-	swprintf(unicode, L"%d:%.2d", mins, secs);
+	// Bounded print: the unbounded swprintf(dest, fmt, ...) overflowed this 6-wchar buffer
+	// for round times of 100 minutes or more.
+	V_snwprintf( unicode, ARRAYSIZE( unicode ), L"%d:%.2d", mins, secs );
 	
 	surface()->DrawSetTextPos(xpos, ypos);
 	surface()->DrawUnicodeString( unicode );

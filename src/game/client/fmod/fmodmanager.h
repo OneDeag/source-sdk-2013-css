@@ -48,7 +48,13 @@ public:
 
 	FMOD::System *GetSystem() { return m_pSystem; }
 
+	// False when fmod.dll is missing or FMOD failed to start; FMOD must not be called then
+	bool IsAvailable() const { return m_pSystem != nullptr; }
+
 private:
+	bool InitSystem();
+	void ReleaseSystem();
+
 	// This is our FMOD system, the core of everything FMOD related
 	FMOD::System *m_pSystem;
 

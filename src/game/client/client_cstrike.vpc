@@ -16,6 +16,14 @@ $Configuration
 		$AdditionalIncludeDirectories		"$BASE;.\cstrike\vgui,.\cstrike\buy_presets,.\cstrike,$SRCDIR\game\shared\cstrike,$SRCDIR\game\gameui2"
 		$AdditionalIncludeDirectories		"$BASE;.\community,$SRCDIR\game\shared\community"
 		$PreprocessorDefinitions			"$BASE;CSTRIKE_DLL;GAMEUI2;COMMUNITY_CLIENT_DLL;GLOWS_ENABLE;NEXT_BOT"
+		$AdditionalIncludeDirectories		"$BASE;$SRCDIR\thirdparty\fmod\inc"	[$WINDOWS]
+	}
+
+	$Linker
+	{
+		$AdditionalLibraryDirectories		"$BASE;$SRCDIR\thirdparty\fmod\lib$PLATSUBDIR"	[$WINDOWS]
+		$AdditionalDependencies				"$BASE fmod_vc.lib delayimp.lib"	[$WINDOWS]
+		$DelayLoadedDLLs					"$BASE;fmod.dll"	[$WINDOWS]
 	}
 }
 
@@ -32,6 +40,16 @@ $Project "Client"
 		$File	"hud_voicestatus.cpp"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.cpp"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.h"
+
+		$Folder	"FMOD" [$WINDOWS]
+		{
+			$File	"fmod\fmodmanager.cpp"
+			$File	"fmod\fmodmanager.h"
+			$File	"fmod\fmod_filesystem.cpp"
+			$File	"fmod\fmod_filesystem.h"
+			$File	"fmod\c_sound_fmod.cpp"
+			$File	"fmod\c_sound_fmod.h"
+		}
 
 		$Folder	"Counter Strike Source Community DLL"
 		{

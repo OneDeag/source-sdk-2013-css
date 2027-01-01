@@ -6,7 +6,7 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-FMOD_RESULT F_CALLBACK USER_FMOD_FILE_OPEN_CALLBACK( const char *name, unsigned int *filesize, void **handle, void *userdata )
+FMOD_RESULT F_CALL USER_FMOD_FILE_OPEN_CALLBACK( const char *name, unsigned int *filesize, void **handle, void *userdata )
 {
 	FileHandle_t fileHandle = g_pFullFileSystem->Open( name, "rb", nullptr );
 
@@ -20,7 +20,7 @@ FMOD_RESULT F_CALLBACK USER_FMOD_FILE_OPEN_CALLBACK( const char *name, unsigned 
 	return FMOD_OK;
 }
 
-FMOD_RESULT F_CALLBACK USER_FMOD_FILE_CLOSE_CALLBACK( void *handle, void *userdata )
+FMOD_RESULT F_CALL USER_FMOD_FILE_CLOSE_CALLBACK( void *handle, void *userdata )
 {
 	FileHandle_t fileHandle = handle;
 	g_pFullFileSystem->Close( fileHandle );
@@ -28,20 +28,21 @@ FMOD_RESULT F_CALLBACK USER_FMOD_FILE_CLOSE_CALLBACK( void *handle, void *userda
 	return FMOD_OK;
 }
 
-FMOD_RESULT F_CALLBACK USER_FMOD_FILE_READ_CALLBACK( void *handle, void *buffer, unsigned int sizebytes, unsigned int *bytesread, void *userdata )
+FMOD_RESULT F_CALL USER_FMOD_FILE_READ_CALLBACK( void *handle, void *buffer, unsigned int sizebytes, unsigned int *bytesread, void *userdata )
 {
 	// We shouldn't get to the read callback if the file handle is invalid, so we shouldn't worry about checking it
 	FileHandle_t fileHandle = handle;
 
 	*bytesread = ( unsigned int )g_pFullFileSystem->Read( buffer, sizebytes, fileHandle );
 
-	if ( *bytesread == 0 )
-		return CFMODManager::CheckError( FMOD_ERR_FILE_EOF );
+	// FMOD requires FMOD_ERR_FILE_EOF whenever fewer bytes than requested were read, it's not an error
+	if ( *bytesread < sizebytes )
+		return FMOD_ERR_FILE_EOF;
 
 	return FMOD_OK;
 }
 
-FMOD_RESULT F_CALLBACK USER_FMOD_FILE_SEEK_CALLBACK( void *handle, unsigned int pos, void *userdata )
+FMOD_RESULT F_CALL USER_FMOD_FILE_SEEK_CALLBACK( void *handle, unsigned int pos, void *userdata )
 {
 	// We shouldn't get to the seek callback if the file handle is invalid, so we shouldn't worry about checking it
 	FileHandle_t fileHandle = handle;

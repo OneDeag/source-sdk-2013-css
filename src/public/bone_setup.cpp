@@ -5278,6 +5278,11 @@ bool SweepBoxToStudio( IPhysicsSurfaceProps *pProps, const Ray_t& ray, CStudioHd
 			continue;
 		
 		//FIXME: Won't work with scaling!
+		// Skip hitboxes whose bone world-matrix pointer is null: a ragdoll that is
+		// mid-setup can have unset bone matrices, and *hitboxbones[pbox->bone] below
+		// would dereference null (crash on bullet-impact ragdoll traces).
+		if ( !hitboxbones[pbox->bone] )
+			continue;
 		trace_t obbTrace;
 		if ( IntersectRayWithOBB( clippedRay, *hitboxbones[pbox->bone], pbox->bbmin, pbox->bbmax, 0.0f, &obbTrace ) )
 		{
@@ -5342,6 +5347,11 @@ bool TraceToStudio( IPhysicsSurfaceProps *pProps, const Ray_t& ray, CStudioHdr *
 		if ( ( fBoneContents & fContentsMask ) == 0 )
 			continue;
 		
+		// Skip hitboxes whose bone world-matrix pointer is null (see SweepBoxToStudio):
+		// an unprepared ragdoll bone would otherwise crash on the dereference below.
+		if ( !hitboxbones[pbox->bone] )
+			continue;
+
 		// columns are axes of the bones in world space, translation is in world space
 		matrix3x4_t& matrix = *hitboxbones[pbox->bone];
 		

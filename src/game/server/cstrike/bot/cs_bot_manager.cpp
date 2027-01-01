@@ -914,7 +914,10 @@ bool CCSBotManager::ClientCommand( CBasePlayer *player, const CCommand &args )
  */
 bool CCSBotManager::BotAddCommand( int team, bool isFromConsole, const char *profileName, CSWeaponType weaponType, BotDifficultyType difficulty )
 {
-	/*if ( !TheNavMesh->IsLoaded() )
+	// Do not add a bot until a Navigation Mesh exists: without one the bot has no nav areas
+	// to stand on or path through. Stock CS:S behavior: kick off generation (once per map)
+	// and refuse to add the bot until the mesh is ready. (This guard had been commented out.)
+	if ( !TheNavMesh->IsLoaded() )
 	{
 		// If there isn't a Navigation Mesh in memory, create one
 		if ( !TheNavMesh->IsGenerating() )
@@ -926,7 +929,7 @@ bool CCSBotManager::BotAddCommand( int team, bool isFromConsole, const char *pro
 			}
 			return false;
 		}
-	}*/
+	}
 
 	// dont allow bots to join if the Navigation Mesh is being generated
 	if (TheNavMesh->IsGenerating())

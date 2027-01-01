@@ -57,12 +57,13 @@
 //
 //-------------------------------------------------------------------------
 
-@PointClass base(Targetname) iconsprite("editor/ambient_generic.vmt") sphere() = ambient_fmod : "Universal sound system Powered By FMOD. Used to play any kind sound."
+@PointClass base(Targetname) iconsprite("editor/ambient_generic.vmt") sphere(maxdistance) = ambient_fmod : "Universal sound system Powered By FMOD. Used to play any kind sound."
 [
-	message(sound) : "Sound Name" : "" : "Name of the GameSound entry for the sound to play. Also supports direct .wav filenames."
+	message(sound) : "Sound Name" : "" : "Sound file to play, relative to the sound folder (for example music/mysong.ogg). GameSound names are not supported."
 	volume(integer) : "Volume" : 10 : "Sound volume, expressed as a range from 0 to 10, where 10 is the loudest."
 	pitch(integer) : "Pitch" : 100 : "Sound pitch, expressed as a range from 1 to 255, where 100 is the sound's default pitch."
-	SourceEntityName(target_destination) : "SourceEntityName" : : "If an entity is specified, sound will come from this named entity instead of the location of ambient_generic."
+	maxdistance(integer) : "Max Audible Distance" : 1250 : "Distance, in units, at which the sound can no longer be heard. Not used when Play everywhere is set."
+	SourceEntityName(target_destination) : "SourceEntityName" : : "If an entity is specified, sound will come from this named entity instead of the location of this entity. The named entity must be sent to clients, so it needs a model (info_target will not work)."
 
 	spawnflags(flags) =
 	[
@@ -74,13 +75,13 @@
 
 	// Inputs
 	input Pitch(integer) : "Sets the sound pitch, expressed as a range from 1 to 255, where 100 is the sound's default pitch."
-	input IncreasePitch(void) : "Increase the pitch of a sound."
-	input DecreasePitch(void) : "Decrease the pitch of a sound."
+	input IncreasePitch(integer) : "Increases the pitch of a sound by the given amount."
+	input DecreasePitch(integer) : "Decreases the pitch of a sound by the given amount."
 	input PlaySound(void) : "Starts the sound."
 	input StopSound(void) : "Stops the sound if it is playing."
 	input SetVolume(integer) : "Sets the sound volume, expressed as a range from 0 to 10, where 10 is the loudest."
-	input IncreaseVolume(void) : "Increase the volume of a sound."
-	input DecreaseVolume(void) : "Decrease the volume of a sound."
+	input IncreaseVolume(integer) : "Increases the volume of a sound by the given amount, on the same 0 to 10 scale."
+	input DecreaseVolume(integer) : "Decreases the volume of a sound by the given amount, on the same 0 to 10 scale."
 	input SetMusicSpeed(integer) : "Sets the sound speed."
 ]
 

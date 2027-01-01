@@ -62,6 +62,9 @@ BasePanel::BasePanel(vgui::VPANEL Parent) : BaseClass(nullptr)
 	SetVisible(false);
 	SetPostChildPaintEnabled(true);
 
+	// Load English as the base so strings always resolve, then let the
+	// current language file (if present) override individual tokens.
+	g_pVGuiLocalize->AddFile("resource2/localization/gameui2_english.txt");
 	g_pVGuiLocalize->AddFile("resource2/localization/gameui2_%language%.txt");
 
 	MainMenuPanel = new MainMenu(nullptr);
@@ -92,6 +95,15 @@ void BasePanel::Create()
 void BasePanel::OnThink()
 {
 	SetBounds(0, 0, GetGameUI2().GetViewport().x, GetGameUI2().GetViewport().y);
+
+	// Only grab mouse/keyboard while the game UI (main menu / pause menu) is shown.
+	// While playing (game UI hidden) this fullscreen panel must relinquish input,
+	// or it sits on top and eats clicks meant for in-game VGUI dialogs such as
+	// the MOTD and the team/class menus.
+	IEngineVGui* pEngineVGui = GetGameUI2().GetEngineVGui();
+	const bool bUIVisible = ( pEngineVGui == nullptr ) || pEngineVGui->IsGameUIVisible();
+	SetMouseInputEnabled(bUIVisible);
+	SetKeyBoardInputEnabled(bUIVisible);
 
 	BaseClass::OnThink();
 }
