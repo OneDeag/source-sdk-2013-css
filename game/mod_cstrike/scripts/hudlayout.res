@@ -385,6 +385,7 @@
 		"ypos"	"12"
 		"wide"	"628"
 		"tall"	"468"
+		"IconColor"	"255 80 0 255"
 	}
 
 	HudVehicle

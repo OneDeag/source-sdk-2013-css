@@ -509,4 +509,7 @@ game/mod_cstrike/bin/*
 !game/mod_cstrike/bin/x64/
 game/mod_cstrike/bin/x64/*
 !game/mod_cstrike/bin/x64/fmod.dll
+!game/mod_cstrike/bin/linux64/
+game/mod_cstrike/bin/linux64/*
+!game/mod_cstrike/bin/linux64/libfmod.so.14
 !src/thirdparty/fmod/lib/x64/

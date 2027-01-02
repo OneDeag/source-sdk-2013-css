@@ -209,7 +209,6 @@ void CCSClientScoreBoardDialog::InitPlayerList( SectionedListPanel *pPlayerList,
 	pPlayerList->AddColumnToSection( 0, "name",		"", 0, m_iNameWidth );
 	pPlayerList->AddColumnToSection( 0, "status",	"", SectionedListPanel::COLUMN_IMAGE | SectionedListPanel::COLUMN_RIGHT, m_iStatusWidth );
 	pPlayerList->AddColumnToSection( 0, "class",	"", 0, m_iClassWidth );
-	pPlayerList->AddColumnToSection( 0, "score",	"", SectionedListPanel::COLUMN_RIGHT, m_iScoreWidth );
 	pPlayerList->AddColumnToSection( 0, "frags",	"", SectionedListPanel::COLUMN_RIGHT, m_iFragsWidth );
 	pPlayerList->AddColumnToSection( 0, "deaths",	"", SectionedListPanel::COLUMN_RIGHT, m_iDeathWidth );
 	pPlayerList->AddColumnToSection( 0, "ping",		"", SectionedListPanel::COLUMN_RIGHT, m_iPingWidth );
@@ -275,11 +274,11 @@ void CCSClientScoreBoardDialog::UpdateTeamInfo()
 			}
 			if ( team->Get_Number_Players() == 1 )
 			{
-				g_pVGuiLocalize->ConstructString( string1, sizeof(string1), g_pVGuiLocalize->Find( "#Cstrike_ScoreBoard_Player" ), 2, teamName, wNumPlayers );
+				g_pVGuiLocalize->ConstructString( string1, sizeof(string1), g_pVGuiLocalize->Find( "#Cstrike_SB_TeamPlayer" ), 2, teamName, wNumPlayers );
 			}
 			else
 			{
-				g_pVGuiLocalize->ConstructString( string1, sizeof(string1), g_pVGuiLocalize->Find( "#Cstrike_ScoreBoard_Players" ), 2, teamName, wNumPlayers );
+				g_pVGuiLocalize->ConstructString( string1, sizeof(string1), g_pVGuiLocalize->Find( "#Cstrike_SB_TeamPlayers" ), 2, teamName, wNumPlayers );
 			}
 
 			// set # of players for team in dialog

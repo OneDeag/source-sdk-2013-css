@@ -16,7 +16,7 @@ $Configuration
 		$AdditionalIncludeDirectories		"$BASE;.\cstrike\VGUI,.\cstrike\buy_presets,.\cstrike,$SRCDIR\game\shared\cstrike,$SRCDIR\game\gameui2"
 		$AdditionalIncludeDirectories		"$BASE;.\community,$SRCDIR\game\shared\community"
 		$PreprocessorDefinitions			"$BASE;CSTRIKE_DLL;GAMEUI2;COMMUNITY_CLIENT_DLL;GLOWS_ENABLE;NEXT_BOT"
-		$AdditionalIncludeDirectories		"$BASE;$SRCDIR\thirdparty\fmod\inc"	[$WINDOWS]
+		$AdditionalIncludeDirectories		"$BASE;$SRCDIR\thirdparty\fmod\inc"
 	}
 
 	$Linker
@@ -24,6 +24,8 @@ $Configuration
 		$AdditionalLibraryDirectories		"$BASE;$SRCDIR\thirdparty\fmod\lib$PLATSUBDIR"	[$WINDOWS]
 		$AdditionalDependencies				"$BASE fmod_vc.lib delayimp.lib"	[$WINDOWS]
 		$DelayLoadedDLLs					"$BASE;fmod.dll"	[$WINDOWS]
+		// libfmod.so.14 ships next to client.so
+		$GCC_ExtraLinkerFlags				"$BASE -Wl,-rpath,'$$ORIGIN'"	[$LINUXALL]
 	}
 }
 
@@ -41,13 +43,12 @@ $Project "Client"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.cpp"
 		$File	"$SRCDIR\game\shared\predicted_viewmodel.h"
 
-		// No FMOD here yet: a receive-only class so clients can still join.
-		$Folder	"FMOD stub" [!$WINDOWS]
+		$Folder	"Link Libraries"
 		{
-			$File	"fmod\c_sound_fmod_stub.cpp"
+			$ImpLibExternal	"$SRCDIR\thirdparty\fmod\lib$PLATSUBDIR\fmod"	[$LINUXALL]
 		}
 
-		$Folder	"FMOD" [$WINDOWS]
+		$Folder	"FMOD"
 		{
 			$File	"fmod\fmodmanager.cpp"
 			$File	"fmod\fmodmanager.h"

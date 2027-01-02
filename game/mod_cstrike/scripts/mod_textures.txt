@@ -15,147 +15,147 @@
 	TextureData
 	{
 		//Death Message icons
-		"ak47"
+		"d_ak47"
 		{
 			"font"		"CSTypeDeath"
 			"character"	"b"
 		}
-		"aug"
+		"d_aug"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"e"
 		}
-		"awp"
+		"d_awp"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"r"
 		}
-		"deagle"
+		"d_deagle"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"f"
 		}
-		"elite"
+		"d_elite"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"s"
 		}
-		"famas"
+		"d_famas"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"t"
 		}
-		"fiveseven"
+		"d_fiveseven"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"u"
 		}
-		"flashbang"
+		"d_flashbang"
 		{
 			"font"		"CSType"
 			"character"	"g"
 		}
-		"g3sg1"
+		"d_g3sg1"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"i"
 		}
-		"galil"
+		"d_galil"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"v"
 		}
-		"glock"
+		"d_glock"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"c"
 		}
-		"hegrenade"
+		"d_hegrenade"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"h"
 		}
-		"knife"
+		"d_knife"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"j"
 		}
-		"m249"
+		"d_m249"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"z"
 		}
-		"m3"
+		"d_m3"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"k"
 		}
-		"m4a1"
+		"d_m4a1"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"w"
 		}
-		"mac10"
+		"d_mac10"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"l"
 		}
-		"mp5navy"
+		"d_mp5navy"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"x"
 		}
-		"p228"
+		"d_p228"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"y"
 		}
-		"p90"
+		"d_p90"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"m"
 		}
-		"scout"
+		"d_scout"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"n"
 		}
-		"sg552"
+		"d_sg552"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"A"
 		}
-		"sg550"
+		"d_sg550"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"o"
 		}
-		"tmp"
+		"d_tmp"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"d"
 		}
-		"ump45"
+		"d_ump45"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"q"
 		}
-		"usp"
+		"d_usp"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"a"
 		}
-		"xm1014"
+		"d_xm1014"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"B"
 		}
-		"headshot"
+		"d_headshot"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"D"
 		}
-		"shieldgun"
+		"d_shieldgun"
 		{
 			"file"		"sprites/640hud1"
 			"x"			"64"
@@ -163,7 +163,7 @@
 			"width"		"39"
 			"height"	"17"
 		}
-		"skull_cs"
+		"d_skull_cs"
 		{
 			"font"		"CSTypeDeath"
 			"character"		"C"

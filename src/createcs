@@ -1,0 +1,10 @@
+#!/bin/bash
+# Generates and builds the Counter-Strike: Source projects for Linux x64.
+
+set -e
+
+cd "$(dirname -- "$(readlink -f -- "$0")")"
+
+mkdir -p _vpc_/ninja
+VPC_NINJA_BUILD_MODE=release devtools/bin/vpc /cstrike /linux64 /ninja /define:SOURCESDK +game /mksln _vpc_/ninja/cs_linux
+ninja -f _vpc_/ninja/cs_linux.ninja

@@ -55,33 +55,11 @@ DECLARE_HUDELEMENT( CCSHudDeathNotice );
 //-----------------------------------------------------------------------------
 void CCSHudDeathNotice::OnGameEvent(IGameEvent *event, int iDeathNoticeMsg)
 {
-	const char *pszEventName = event->GetName();
-
-	if ( FStrEq( pszEventName, "player_death" ) )
+	if ( FStrEq( event->GetName(), "player_death" ) && event->GetInt( "headshot" ) > 0 )
 	{
-		int iCustomDamage = event->GetInt( "customkill" );
-
-		//const wchar_t *pMsg = NULL;
-		switch ( iCustomDamage )
-		{
-		case DMG_HEADSHOT:
-			Q_strncpy(m_DeathNotices[iDeathNoticeMsg].szIcon, "d_headshot", ARRAYSIZE(m_DeathNotices[iDeathNoticeMsg].szIcon));
-			break;
-		/*case DMG_SUICIDE:
-			{
-				// display a different message if this was suicide, or assisted suicide (suicide w/recent damage, kill awarded to damager)
-				bool bAssistedSuicide = event->GetInt( "userid" ) != event->GetInt( "attacker" );
-				pMsg = g_pVGuiLocalize->Find( bAssistedSuicide ? "#DeathMsg_AssistedSuicide" : "#DeathMsg_Suicide" );
-				if ( pMsg )
-				{
-					V_wcsncpy(m_DeathNotices[iDeathNoticeMsg].wzInfoText, pMsg, sizeof(m_DeathNotices[iDeathNoticeMsg].wzInfoText));
-				}			
-				break;
-			}*/
-		default:
-			break;
-		}
-	} 
+		// Shown next to the weapon icon
+		m_DeathNotices[iDeathNoticeMsg].iconPostKillerName = gHUD.GetIcon( "d_headshot" );
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -166,9 +144,12 @@ void CCSHudDeathNotice::Paint()
 			Assert( 0 != iconTallDesired );
 			float flScale = (float) iconTallDesired / (float) iconTall;
 
-			iconActualWide *= flScale;
 			iconTall *= flScale;
-			iconWide *= flScale;
+			if ( !icon->bRenderUsingFont )
+			{
+				iconActualWide *= flScale;
+				iconWide *= flScale;
+			}
 		}
 
 		if ( iconPreKillerName )
@@ -189,16 +170,19 @@ void CCSHudDeathNotice::Paint()
 		if ( iconPostKillerName )
 		{
 			iconPostkillerActualWide = iconPostKillerName->EffectiveWidth( 1.0f );
-			iconPostkillerWide = iconPostkillerActualWide;
+			iconPostkillerWide = iconPostkillerActualWide + xSpacing;
 			iconPostkillerTall = iconPostKillerName->EffectiveHeight( 1.0f );
 
 			int iconTallDesired = iLineTall-YRES(2);
 			Assert( 0 != iconTallDesired );
 			float flScale = (float) iconTallDesired / (float) iconPostkillerTall;
 
-			iconPostkillerActualWide *= flScale;
 			iconPostkillerTall *= flScale;
-			iconPostkillerWide *= flScale;
+			if ( !iconPostKillerName->bRenderUsingFont )
+			{
+				iconPostkillerActualWide *= flScale;
+				iconPostkillerWide *= flScale;
+			}
 		}
 		
 		if ( iconPostVictimName )
@@ -260,19 +244,19 @@ void CCSHudDeathNotice::Paint()
 			x += iPreKillerTextWide;
 		}
 
-		// postkiller icon
-		if ( iconPostKillerName )
-		{
-			int yPreIconTall = y + ( ( iLineTall - iconPostkillerTall ) / 2 );
-			iconPostKillerName->DrawSelf( x, yPreIconTall, iconPostkillerActualWide, iconPostkillerTall, m_clrIcon );
-			x += iconPostkillerWide + xSpacing;
-		}
-
 		// Draw death icon
 		if ( icon )
 		{
 			icon->DrawSelf( x, yIcon, iconActualWide, iconTall, m_clrIcon );
 			x += iconWide;
+		}
+
+		// headshot icon
+		if ( iconPostKillerName )
+		{
+			int yPreIconTall = y + ( ( iLineTall - iconPostkillerTall ) / 2 );
+			iconPostKillerName->DrawSelf( x, yPreIconTall, iconPostkillerActualWide, iconPostkillerTall, m_clrIcon );
+			x += iconPostkillerWide;
 		}
 
 		// Draw additional info text next to death icon 

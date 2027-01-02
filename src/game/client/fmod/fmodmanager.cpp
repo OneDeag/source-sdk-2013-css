@@ -34,7 +34,8 @@ bool CFMODManager::Init()
 	}
 
 #ifdef _WIN32
-	// fmod.dll is delay loaded, so it has to be loaded from the mod's bin folder before the first FMOD call
+	// fmod.dll is delay loaded, so it has to be loaded from the mod's bin folder before the first FMOD call.
+	// Linux links libfmod.so.14 directly and finds it next to client.so (see client_cstrike.vpc).
 	char szFMODPath[2048];
 	V_snprintf( szFMODPath, sizeof( szFMODPath ), "%s\\bin\\x64\\fmod.dll", engine->GetGameDirectory() );
 	V_FixSlashes( szFMODPath );

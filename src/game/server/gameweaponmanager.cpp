@@ -141,6 +141,14 @@ void CGameWeaponManager::Spawn()
 {
 	SetThink( &CGameWeaponManager::Think );
 	SetNextThink( gpGlobals->curtime );
+
+	// A wildcard (CS uses "weapon_*") can't be created to see what it is, and always means weapons
+	if ( V_strchr( STRING(m_iszWeaponName), '*' ) )
+	{
+		m_bExpectingWeapon = true;
+		return;
+	}
+
 	CBaseEntity *pEntity = CreateEntityByName( STRING(m_iszWeaponName) );
 	if ( !pEntity )
 	{

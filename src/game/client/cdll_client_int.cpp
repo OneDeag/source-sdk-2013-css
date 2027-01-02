@@ -1202,10 +1202,10 @@ void CHLClient::PostInit()
 		r_lightmap_bicubic_set.SetValue( true );
 	}
 #if defined(GAMEUI2)
-	if ( CommandLine()->FindParm("-nogameui2") == 0 || CommandLine()->FindParm("-tools") == 0 && CommandLine()->FindParm("-nop4") == 0 )
+	if ( CommandLine()->FindParm("-nogameui2") == 0 )
 	{
 		char GameUI2Path[2048];
-		Q_snprintf(GameUI2Path, sizeof(GameUI2Path), "%s\\bin\\x64\\gameui2.dll", engine->GetGameDirectory());
+		Q_snprintf(GameUI2Path, sizeof(GameUI2Path), "%s\\" PLATFORM_BIN_DIR "\\gameui2.dll", engine->GetGameDirectory());
 
 		CSysModule* GameUI2Module = Sys_LoadModule(GameUI2Path);
 		if (GameUI2Module != nullptr)
